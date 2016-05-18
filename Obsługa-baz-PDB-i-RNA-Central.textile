@@ -1,0 +1,1 @@
+Zaimplementuj moduł Pythona do obsługi zapytań w bazach PDBe oraz RNA-Central za pomocą udostępnionego API.
