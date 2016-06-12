@@ -5,7 +5,7 @@ Module offers 17 ways for search PDB and 13 for RNACentral
 
 ***
 
-#Simple search PDB
+#Simple search PDBe
 Input: 4 character name of pdb structure,
 Output: Basic information about molecule
 
