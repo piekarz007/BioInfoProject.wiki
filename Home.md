@@ -1,49 +1,66 @@
 #**Module for [PDBe](http://www.ebi.ac.uk/pdbe/node/1) and [RNACentral](http://rnacentral.org/)**
 
 ***
+#**Usage**
 Module offers 17 ways for search PDB and 13 for RNACentral
 
 ***
+#**PDBe module description**
+In this module i use simple request API. Every function is in detail described in PDBe_module.py file.   
+Output of each function is a OrderedDictionary. User can decide if want to save the file or show on console.
+If input is incorrect then the output is 'Invalid Input' or 'Not Found'.   
+**For example:**   
+**get_summary_info**(2asc, 'false','true'):   
+**2asc** - 4-character PDBe id code.   
+**'false'** - 'true' if you want to save output to file, 'false'(default) not saving output   
+**'true'** - 'true' if you want to show output in console, 'false'(default) not showing output   
 
-#Simple search PDBe
-Input: 4 character name of pdb structure,
-Output: Basic information about molecule
-
+**Output:**
 ```python 
-def get_summary_info(id):
-    """"
-    This call provides a summary of properties of a PDB entry,
-    such as the title of the entry, list of depositors,
-    date of deposition, date of release, date of latest revision,
-    experimental method, list of related entries in case split entries, etc.
-
-    :param id:  String - 4-character PDB id code.
-    :return:entry_authors, number_of_entities, title, processing_site, deposition_date, split_entry, revision_date,
-    assemblies, experimental_method, related_structures, deposition_site, release_date, experimental_method_class
-    """
-    path_url = 'http://www.ebi.ac.uk/pdbe/api/pdb/entry/summary/'
-    url = path_url + format(id)
-    try:
-        request = urllib.request.Request(url)
-        temp = urllib.request.urlopen(request)
-        result = temp.read()
-        result = result.decode('unicode_escape')
-        assert result
-        result = json.loads(result)
-        result = json.dumps(result, indent=4)
-        root = tk.Tk()
-        root.withdraw()
-        file_path = filedialog.asksaveasfilename()
-        if file_path:
-        file = open(file_path + '.txt', 'w')
-        file.write(result)
-        file.close
-        return result
-    except urllib.error.HTTPError as err:
-        if err.code == 404:
-            print('ID not found')
-        else:
-            print('Invalid Input')
+{
+  "2asc": [
+    {
+      "processing_site": "PDBJ",
+      "deposition_site": "RCSB",
+      "release_date": "20060905",
+      "title": "Scorpion toxin LQH-alpha-IT",
+      "related_structures": [],
+      "experimental_method": [
+        "X-ray diffraction"
+      ],
+      "deposition_date": "20050823",
+      "entry_authors": [
+        "Kahn, R.",
+        "Karbat, I.",
+        "Gurevitz, M.",
+        "Frolow, F."
+      ],
+      "assemblies": [
+        {
+          "form": "homo",
+          "preferred": true,
+          "assembly_id": "1",
+          "name": "monomer"
+        }
+      ],
+      "split_entry": [],
+      "experimental_method_class": [
+        "x-ray"
+      ],
+      "revision_date": "20090224",
+      "number_of_entities": {
+        "dna": 0,
+        "polypeptide": 1,
+        "rna": 0,
+        "dna/rna": 0,
+        "other": 0,
+        "sugar": 0,
+        "water": 1,
+        "ligand": 8
+      }
+    }
+  ]
+}
 ```
 ***
 
