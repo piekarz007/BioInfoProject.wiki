@@ -116,7 +116,7 @@ Simple search RNACentral.Output of each function is a OrderedDictionary. User ca
 #**Requirements**
 * python 3.*
 * requests
-***
+
 
 #**Documentation**
 Docs in PDBe_module.py and RNACentral_module.py
