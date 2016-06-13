@@ -74,6 +74,8 @@ Simple search RNACentral.Output of each function is a OrderedDictionary. User ca
 **'false'** - 'true' if you want to save output to file, 'false'(default) not saving output   
 **'true'** - 'true' if you want to show output in console, 'false'(default) not showing output   
 
+**Output:**    
+
 ```python
 {
   "next": "http://rnacentral.org/api/v1/rna/?length=2012&page=3&page_size=3",
