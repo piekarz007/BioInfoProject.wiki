@@ -7,7 +7,7 @@ Module offers 17 ways for search PDB and 13 for RNACentral
 ***
 #**PDBe module description**
 In this module i use simple request API. Every function is in detail described in PDBe_module.py file.   
-Output of each function is a OrderedDictionary. User can decide if want to save the file or show on console.
+Output of each function is a Dictionary. User can decide if want to save the file or show on console.
 If input is incorrect then the output is 'Invalid Input' or 'Not Found'.   
 **For example:**   
 **get_summary_info**(2asc, 'false','true'):   
@@ -65,7 +65,7 @@ If input is incorrect then the output is 'Invalid Input' or 'Not Found'.
 ***
 #**RNACentral module description**
 As the first description I use request API. Every function is in detail described in RNACentral_module.py file. 
-Simple search RNACentral.Output of each function is a OrderedDictionary. User can decide if want to save the file or show on console.If input is incorrect then the output is 'Invalid Input' or 'Not Found'.This database uses pagination. You can choose which page you want to see and how many results you wan on one page.   
+Simple search RNACentral.Output of each function is a Dictionary. User can decide if want to save the file or show on console.If input is incorrect then the output is 'Invalid Input' or 'Not Found'.This database uses pagination. You can choose which page you want to see and how many results you wan on one page.   
 **For example:**   
 **filter_length**(2012,2,3,'false','true')   
 **2012** - structure length   
